@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validación Oficial — Corporación Afrogaitán</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:100vh;
+  padding:20px;
+}
+
+/* ── MENSAJE SIMPLE (error / sin id) ── */
+.simple-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  min-height:80vh;
+}
+.simple-box{
+  background:#1e293b;
+  padding:30px;
+  border-radius:18px;
+  text-align:center;
+  width:90%;
+  max-width:420px;
+  color:#fff;
+}
+.simple-box h2{font-size:20px;font-weight:600;}
+
+/* ── MODAL PRINCIPAL ── */
+.modal{
+  width:100%;
+  max-width:760px;
+  background:#ffffff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.4);
+  animation:fade .4s ease;
+  margin:auto;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#15803d,#166534);
+  padding:28px 25px 22px;
+  text-align:center;
+  color:#fff;
+}
+.header img.logo{
+  width:88px;height:88px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid rgba(255,255,255,.85);
+  background:#166534;
+}
+.header h1{
+  margin:12px 0 5px;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:.3px;
+}
+.header p.proyecto{
+  margin:0;
+  font-size:13px;
+  opacity:.9;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.badge-valido{
+  display:inline-block;
+  margin-top:12px;
+  padding:5px 18px;
+  border-radius:20px;
+  background:rgba(255,255,255,.2);
+  border:1.5px solid rgba(255,255,255,.5);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  color:#fff;
+  text-transform:uppercase;
+}
+
+/* BODY */
+.body{padding:24px 22px;}
+
+/* GRID INFO */
+.info{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px;
+}
+.item{
+  background:#f1f5f9;
+  padding:11px 13px;
+  border-radius:11px;
+  font-size:14px;
+  color:#1e293b;
+  border-left:3px solid #16a34a;
+}
+.item b{
+  display:block;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.7px;
+  color:#64748b;
+  margin-bottom:3px;
+}
+
+/* ACCIONES */
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+.actions button,
+.actions a{
+  flex:1;
+  min-width:210px;
+  padding:14px 12px;
+  border:none;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  text-align:center;
+  transition:opacity .2s,transform .1s;
+}
+.actions button:hover,
+.actions a:hover{opacity:.88;}
+.actions button:active,
+.actions a:active{transform:scale(.97);}
+
+.btn1{background:#0f172a;color:#fff;}
+.btn2{background:#15803d;color:#fff;}
+
+/* CREDENCIAL */
+.card{
+  display:none;
+  margin-top:22px;
+  border:2px solid #16a34a;
+  border-radius:18px;
+  overflow:hidden;
+  background:#f8fafc;
+}
+.card-inner{
+  padding:24px;
+  text-align:center;
+}
+.card-photo-wrap{
+  position:relative;
+  display:inline-block;
+  margin-bottom:14px;
+}
+.card img.foto{
+  width:130px;height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #16a34a;
+  display:block;
+  background:#e2e8f0;
+}
+.card-rh{
+  position:absolute;
+  bottom:4px;right:4px;
+  background:#16a34a;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  border-radius:10px;
+  padding:2px 7px;
+  border:2px solid #fff;
+}
+.card h2{
+  font-size:22px;
+  color:#0f172a;
+  margin-bottom:4px;
+}
+.card-rol{
+  display:inline-block;
+  background:#dcfce7;
+  color:#166534;
+  font-size:12px;
+  font-weight:700;
+  border-radius:20px;
+  padding:4px 14px;
+  margin-bottom:14px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+}
+.card-details{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:12px 0;
+  text-align:left;
+}
+.card-det-item{
+  background:#fff;
+  border-radius:9px;
+  padding:8px 11px;
+  font-size:13px;
+  border:1px solid #e2e8f0;
+}
+.card-det-item b{
+  display:block;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  color:#94a3b8;
+  margin-bottom:2px;
+}
+.card-empresa{
+  margin-top:14px;
+  font-size:13px;
+  color:#475569;
+  line-height:1.7;
+}
+.card-empresa strong{
+  display:block;
+  color:#0f172a;
+  font-size:15px;
+  margin-bottom:3px;
+}
+.card-estado{
+  display:inline-block;
+  margin-top:10px;
+  padding:5px 18px;
+  border-radius:20px;
+  background:#dcfce7;
+  color:#166534;
+  font-weight:700;
+  font-size:13px;
+}
+.card-estado.inactivo{
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+/* CARD HEADER BAND */
+.card-band{
+  height:6px;
+  background:linear-gradient(90deg,#15803d,#4ade80,#15803d);
+}
+
+/* FOOTER */
+.footer{
+  background:#f8fafc;
+  border-top:1px solid #e2e8f0;
+  padding:16px 22px;
+  text-align:center;
+  font-size:12.5px;
+  color:#64748b;
+  line-height:1.7;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .card-details{grid-template-columns:1fr;}
+  .actions{flex-direction:column;}
+  .actions button,.actions a{min-width:unset;}
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+/* ── DATOS ── */
+const EMPRESA = {
+  nombre: "Corporación Afrogaitan",
+  nit: "900.308.803 - 6",
+  telefono: "3102252792",
+  direccion: "Urbanización Flor Amarillo, Manzana 10, Casa 6, Puerto Gaitán, Meta",
+  correo: "corporacionafrogaitan@gmail.com",
+  logo: "https://drive.google.com/thumbnail?sz=w800&id=15SbpZUwDQz9rS56oNX4lWR5mPVO1RxOG"
+};
+
+const PROYECTO_TEXTO = "Caracterización Plan de Etnodesarrollo";
+
+const ENCUESTADORES = [
+  {IdUsuario:"10000001",Nombre:"Blaicer Amerlyn Moreno Córdoba",Identificación:"11705388",Sexo:"Hombre",Rol:"Administrador",Estado:"Activo",Rh:"AB+",Correo:"blaicerm@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1426eHIEH64O9LhJMqhx3F5wOCS3fOHBs"},
+  {IdUsuario:"10000002",Nombre:"Mabel Ivon Palomino Ortiz",Identificación:"1124831993",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"ortizivonnepalomino@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1dImuwa6SdhwJZocmirOhb2w4EFewv34r"},
+  {IdUsuario:"10000003",Nombre:"Sergio Andres Perez Mendez",Identificación:"1124828137",Sexo:"Hombre",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"Sergiperes19@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1fVglIUPVE-5cd5l1V0vLyqO-x2hRcSAR"},
+  {IdUsuario:"10000004",Nombre:"Yoisy Murillo Zuñiga",Identificación:"1006198144",Sexo:"Mujer",Rol:"Supervisor(a)",Estado:"Activo",Rh:"O+",Correo:"murilloyoisy@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1YLSxEZyuxj82FqeKa8iQ2Zk3F62b3X2_"},
+  {IdUsuario:"10000005",Nombre:"Luz Mary Trochez",Identificación:"1002921587",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"luzmarytrochez10@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1ygjLUerdy6tpT5KhpfpUs7kIPU-hPEvV"},
+  {IdUsuario:"10000006",Nombre:"Mayra Alejandra Cuesta Parra",Identificación:"1032178785",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"B+",Correo:"mayracuesta1111@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1HPufFyje10iWvx0fLYQQ2xy6FTfz6w2Z"},
+  {IdUsuario:"10000007",Nombre:"Zulma Janeth Moreno Ledezma",Identificación:"1124830987",Sexo:"Mujer",Rol:"Organizador(a)",Estado:"Activo",Rh:"A+",Correo:"zulmamorenoledezma03@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1HDN3HIty58SKiHyoZOivE8vHWqRyS7GN"},
+  {IdUsuario:"10000008",Nombre:"Nelsi Yaceli Valencia Arroyo",Identificación:"1004744305",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"A+",Correo:"nelsiyacelivalencia123@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=111rutOaDiwkQr3MO_8uvmpZyNu8GRSry"},
+  {IdUsuario:"10000009",Nombre:"Paula Andrea Escobar Mina",Identificación:"66970523",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"B+",Correo:"varelanelly4@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1PA1SoMIkVakhjjuu5U5e1_lDOn1cpUJu"},
+  {IdUsuario:"10000010",Nombre:"Janeth Pastrana Cabeza",Identificación:"1087185259",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"Pastranajaneth7@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1a6znFo3PzJWo_wZ44XrP1YJKkKPri3M8"},
+  {IdUsuario:"10000011",Nombre:"Viviana Suarez Suarez",Identificación:"1121849796",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"viviana.s1@hotmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1q7b7qcz6-7DNk4EuhYVXQmILvhulHb3K"},
+  {IdUsuario:"10000012",Nombre:"Merly del Carmen Guerra Muñoz",Identificación:"22788907",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"Merlydelcarmem1973@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1hRl4TM7onRS07rEEUApwMVME6XAshccD"},
+  {IdUsuario:"10000013",Nombre:"Carlos Arturo Amu Mancilla",Identificación:"17865025",Sexo:"Hombre",Rol:"Encuestador(a)",Estado:"Activo",Rh:"B+",Correo:"Carlos.amu.mancilla@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1OqKe92a1UUUl8x8FFTqvLWiD_9mvIl9i"},
+  {IdUsuario:"10000014",Nombre:"Guido Perea Murillo",Identificación:"14443611",Sexo:"Hombre",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"guidopereda424@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1a4_zjrfjqAGNNIS4Fgd23uzlQSid1cMJ"},
+  {IdUsuario:"10000015",Nombre:"Eidy Surrelli Mina Valencia",Identificación:"1006202334",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"B+",Correo:"eidymina95@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1btCn81JGByxrM9W9nJwwigxdCGMGxey1"},
+  {IdUsuario:"10000016",Nombre:"Jharol Daniel Ortega Dé La Cruz",Identificación:"1052973635",Sexo:"Hombre",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"jharolortg@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1aarcmvPWYycLXtkticOEstnSBObO_x8q"},
+  {IdUsuario:"10000017",Nombre:"Zolandy Mina",Identificación:"1143992288",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"B+",Correo:"bolatoche@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1UgNdEa_5EnCh3yM1TexR_XijfqEs2OUW"},
+  {IdUsuario:"10000018",Nombre:"Heidy Gisela Castro Rico",Identificación:"1122924016",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O+",Correo:"gisellarico6@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1FObj-Dz6rkJ3Yo3Fu3l2rG9oEssYDW9m"},
+  {IdUsuario:"10000019",Nombre:"Asceneth Caicedo Segura",Identificación:"66722485",Sexo:"Mujer",Rol:"Encuestador(a)",Estado:"Activo",Rh:"O-",Correo:"caicedoseguraascenet@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1nkRUs9ZDY-EuB8i-vLZAzWHOESzRArFD"},
+  {IdUsuario:"10000020",Nombre:"José Antonio Torres Naranjo",Identificación:"8191167",Sexo:"Hombre",Rol:"Organizador(a)",Estado:"Activo",Rh:"A+",Correo:"Jjant1115@gmail.com",Foto:"https://drive.google.com/thumbnail?sz=w800&id=1V_qk-G1-O0RY0nEqAtSrJeGJtzdQ046j"}
+];
+
+/* ── UTILIDADES ── */
+function getParam(key){
+  return new URLSearchParams(window.location.search).get(key) || "";
+}
+
+function buscarPorId(id){
+  return ENCUESTADORES.find(e => e.IdUsuario === id.trim()) || null;
+}
+
+function generarVcard(p){
+  return [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:" + p.Nombre,
+    "ORG:" + EMPRESA.nombre,
+    "TITLE:" + p.Rol,
+    "TEL;TYPE=CELL:" + EMPRESA.telefono,
+    "EMAIL:" + p.Correo,
+    "ADR:;;" + EMPRESA.direccion,
+    "NOTE:" + PROYECTO_TEXTO + " | CC:" + p.Identificación + " | RH:" + p.Rh,
+    "END:VCARD"
+  ].join("\n");
+}
+
+function esc(s){
+  return String(s)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+/* ── RENDER ERROR ── */
+function renderError(msg){
+  document.getElementById("app").innerHTML =
+    '<div class="simple-wrap"><div class="simple-box"><h2>' + esc(msg) + '</h2></div></div>';
+}
+
+/* ── RENDER PRINCIPAL ── */
+function renderUI(p){
+  const vcfBlob = new Blob([generarVcard(p)], {type:"text/vcard"});
+  const vcfUrl  = URL.createObjectURL(vcfBlob);
+  const estadoClass = p.Estado.toLowerCase() === "activo" ? "" : " inactivo";
+
+  document.getElementById("app").innerHTML = `
+    <div class="modal">
+
+      <div class="header">
+        <img class="logo"
+             src="${esc(EMPRESA.logo)}"
+             alt="Logo"
+             onerror="this.style.opacity='.3'">
+        <h1>${esc(EMPRESA.nombre)}</h1>
+        <p class="proyecto">${esc(PROYECTO_TEXTO)}</p>
+        <span class="badge-valido">✔ Validación Oficial</span>
+      </div>
+
+      <div class="body">
+
+        <div class="info">
+          <div class="item"><b>ID Usuario</b>${esc(p.IdUsuario)}</div>
+          <div class="item"><b>Nombre</b>${esc(p.Nombre)}</div>
+          <div class="item"><b>Documento</b>${esc(p.Identificación)}</div>
+          <div class="item"><b>Sexo</b>${esc(p.Sexo)}</div>
+          <div class="item"><b>Rol</b>${esc(p.Rol)}</div>
+          <div class="item"><b>Estado</b>${esc(p.Estado)}</div>
+          <div class="item"><b>RH</b>${esc(p.Rh)}</div>
+          <div class="item"><b>Correo</b>${esc(p.Correo)}</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn1" onclick="mostrarCard()">
+            Ver Credencial Profesional
+          </button>
+          <a class="btn2"
+             href="${vcfUrl}"
+             download="contacto_${esc(p.IdUsuario)}.vcf">
+            Descargar VCard
+          </a>
+        </div>
+
+        <div class="card" id="credencial">
+          <div class="card-band"></div>
+          <div class="card-inner">
+            <div class="card-photo-wrap">
+              <img class="foto"
+                   src="${esc(p.Foto)}"
+                   alt="${esc(p.Nombre)}"
+                   onerror="this.style.opacity='.2'">
+              <span class="card-rh">${esc(p.Rh)}</span>
+            </div>
+            <h2>${esc(p.Nombre)}</h2>
+            <span class="card-rol">${esc(p.Rol)}</span>
+            <div class="card-details">
+              <div class="card-det-item"><b>ID Usuario</b>${esc(p.IdUsuario)}</div>
+              <div class="card-det-item"><b>Documento</b>${esc(p.Identificación)}</div>
+              <div class="card-det-item"><b>Sexo</b>${esc(p.Sexo)}</div>
+              <div class="card-det-item"><b>Correo</b>${esc(p.Correo)}</div>
+            </div>
+            <div class="card-empresa">
+              <strong>${esc(EMPRESA.nombre)}</strong>
+              ${esc(PROYECTO_TEXTO)}<br>
+              NIT ${esc(EMPRESA.nit)}
+            </div>
+            <span class="card-estado${estadoClass}">${esc(p.Estado)}</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        NIT ${esc(EMPRESA.nit)}<br>
+        ${esc(EMPRESA.telefono)} | ${esc(EMPRESA.correo)}<br>
+        ${esc(EMPRESA.direccion)}
+      </div>
+
+    </div>`;
+}
+
+/* ── MOSTRAR CREDENCIAL ── */
+window.mostrarCard = function(){
+  const c = document.getElementById("credencial");
+  if(!c) return;
+  c.style.display = "block";
+  c.scrollIntoView({behavior:"smooth"});
+};
+
+/* ── INIT ── */
+(function(){
+  const id = getParam("id");
+  if(!id){
+    renderError("ID no recibido");
+    return;
+  }
+  const persona = buscarPorId(id);
+  if(!persona){
+    renderError("Identificación no válida");
+    return;
+  }
+  renderUI(persona);
+})();
+</script>
+</body>
+</html>
